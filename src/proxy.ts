@@ -10,10 +10,12 @@ import {
 
 /**
  * On the Blues host, green-only APIs (including /api/og, but not /api/og/blues
- * or the shared quiz vote routes) 404.
+ * or the shared quiz vote routes) 404, and so does the green full calculator
+ * (/calculator and its share card, fee-lab stage 1, section 2): One Percent
+ * Blues is a separate campaign and keeps the not-found it had before.
  */
 const BLUES_GATED_PATH =
-  /^\/(?:api\/(?:become-a-client|gallery\/statuses|eddm-evals(?:\/|$)|savings-rates|analytics\/mailer-scans|calculator|version|og(?!\/))|agent-info\.json)/;
+  /^\/(?:api\/(?:become-a-client|gallery\/statuses|eddm-evals(?:\/|$)|savings-rates|analytics\/mailer-scans|calculator|version|og(?!\/))|agent-info\.json|calculator(?:\/|$))/;
 
 // David, 2026-11-18: count a printed-QR arrival on the server, the moment it is
 // requested, so a scan no longer depends on the phone running the page's script.
@@ -53,6 +55,11 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
     return NextResponse.next();
   }
   if (BLUES_GATED_PATH.test(request.nextUrl.pathname)) {
+    // A page address (the full calculator) shows Blues' own "Page not found"
+    // page, exactly as before the calculator existed; APIs keep a bare 404.
+    if (!request.nextUrl.pathname.startsWith("/api/") && request.nextUrl.pathname !== "/agent-info.json") {
+      return NextResponse.rewrite(new URL("/__blues_not_found__", request.url));
+    }
     return new NextResponse(null, { status: 404 });
   }
   return NextResponse.next();
@@ -71,5 +78,7 @@ export const config = {
     "/api/version",
     "/api/og",
     "/agent-info.json",
+    "/calculator",
+    "/calculator/:path*",
   ],
 };
