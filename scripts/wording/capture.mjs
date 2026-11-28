@@ -81,22 +81,33 @@ try{
         // Explore text-bearing controls without sending forms or navigating.
         // Discover new buttons after each pass so dialogs, tabs and disclosures
         // introduced by a prior click are captured too. A hard cap fails closed.
+        // A control is known by its label and its place among controls with the
+        // same label, not by the element itself. Pages that redraw a section on
+        // each click (the full calculator's mode buttons) hand back fresh
+        // elements every pass, which looked like endless new controls. Repeated
+        // labels ("Read more" three times) still get one click each.
         const seen=new Set();
-        for(let pass=0;pass<5;pass++){
+        for(let pass=0;pass<10;pass++){
           const buttons=await page.locator('button:not([type=submit]),summary,[role=tab]').all();
+          const occurrences=new Map();
           let clicked=0;
           for(const button of buttons){
-            const label=((await button.getAttribute('aria-label'))||await button.innerText()).trim();
-            const key=await button.evaluate(el=>{window.__wordingControlCount ||=0;return el.dataset.wordingControl ||= String(++window.__wordingControlCount);});
+            // A click earlier in this pass can redraw the page and remove a
+            // control listed above; skip it here, the next pass lists the page again.
+            let label;
+            try{label=await button.evaluate(el=>(el.getAttribute('aria-label')||el.innerText||'').trim(),null,{timeout:1000});}
+            catch(error){if(/Timeout|not attached/.test(error.message))continue;throw error;}
+            const n=(occurrences.get(label)||0)+1;occurrences.set(label,n);
+            const key=`${label}#${n}`;
             if(!label||seen.has(key)||/^(\+|−|-)$/.test(label)||/^(Increase|Decrease)\b/.test(label))continue;
             if(seen.size>150)throw new Error(`Too many states to check: ${target}`);
             if(!await button.isVisible()||!await button.isEnabled())continue;
             if(!await clickWordingControl(button))continue;
-            seen.add(key);await page.waitForTimeout(1600);await collect(`after choosing ${label} (${key})`);clicked++;
+            seen.add(key);await page.waitForTimeout(1600);await collect(`after choosing ${label} (${n})`);clicked++;
             if(await page.locator('[role=dialog]').count())await page.keyboard.press('Escape');
           }
           if(!clicked)break;
-          if(pass===4)throw new Error(`Control exploration did not finish: ${target}`);
+          if(pass===9)throw new Error(`Control exploration did not finish: ${target}`);
         }
         // Trigger native validation and local error wording without writing data.
         for(const select of await page.locator('select').all()){
