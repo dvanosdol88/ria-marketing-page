@@ -55,6 +55,11 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
     return NextResponse.next();
   }
   if (BLUES_GATED_PATH.test(request.nextUrl.pathname)) {
+    // A page address (the full calculator) shows Blues' own "Page not found"
+    // page, exactly as before the calculator existed; APIs keep a bare 404.
+    if (!request.nextUrl.pathname.startsWith("/api/") && request.nextUrl.pathname !== "/agent-info.json") {
+      return NextResponse.rewrite(new URL("/__blues_not_found__", request.url));
+    }
     return new NextResponse(null, { status: 404 });
   }
   return NextResponse.next();
