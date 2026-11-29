@@ -3,6 +3,7 @@
 // Mirror this file to the smarterwaywealth.com repo (smarter-way-wealth) when the text changes.
 // Disclosures last updated 2026-04-28.
 
+import { ExternalLink } from "lucide-react";
 import { CfpMarksNotice } from "@/components/CfpMarksNotice";
 
 const DISCLOSURES_LAST_UPDATED = "2026-04-28";
@@ -45,7 +46,27 @@ export default function ComplianceFooter({
     >
       <div className={`mx-auto max-w-[1100px] px-4 sm:px-6 ${linksAbove ? "pb-10 pt-0 text-[13px] leading-6 text-[#52657A]" : "py-8 text-xs leading-relaxed"}`}>
         {linksAbove ? <hr className="mb-6 border-[#D8E0E8]" /> : null}
+        {/* David's order, 2026-11-29 ("Yes, match it"): the same registration
+            link as smarterwaywealth.com, on the same words. Wording unchanged. */}
         <p>
+          {linksAbove ? (
+            <>
+              Smarter Way Wealth, LLC is a{" "}
+              <a
+                href={IAPD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-posthog-cta-location="footer_disclosure_registration"
+                className="!text-[#007A2F] underline hover:!text-[#00682B]"
+              >
+                registered investment adviser in the State of Connecticut (CRD
+                #342140)
+                <ExternalLink className="ml-1 inline h-[1.25em] w-[1.25em] shrink-0 align-[-0.25em]" aria-hidden="true" />
+              </a>
+              . Registration does not imply a certain level of skill or training.
+            </>
+          ) : (
+            <>
           Smarter Way Wealth, LLC is a registered investment adviser in the
           State of Connecticut (CRD #342140
           {linksAbove ? null : (
@@ -62,6 +83,8 @@ export default function ComplianceFooter({
             </>
           )}
           ). Registration does not imply a certain level of skill or training.
+            </>
+          )}{" "}
           Smarter Way Wealth transacts advisory business only with residents of
           states in which it is registered, or where it is excluded or exempted
           from registration.
