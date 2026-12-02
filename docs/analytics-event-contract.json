@@ -111,18 +111,12 @@
     {
       "name": "calculator_started",
       "site": "youarepayingtoomuch.com",
-      "purpose": "First active calculator interaction.",
+      "purpose": "First active calculator interaction (privacy-safe metadata only; no portfolio or fee numbers).",
       "requiredProperties": [
         "changed_fields",
         "first_changed_field",
         "experience_mode",
-        "marketing_variant",
-        "calculated_asset_tier",
-        "portfolio_value",
-        "annual_fee_percent",
-        "mutual_fund_expense_percent",
-        "annual_growth_percent",
-        "years"
+        "marketing_variant"
       ],
       "ownerFiles": [
         "src/components/CostAnalysisCalculator.tsx"
@@ -131,17 +125,11 @@
     {
       "name": "calculator_submitted",
       "site": "youarepayingtoomuch.com",
-      "purpose": "Instant result rendered after the visitor customizes calculator assumptions.",
+      "purpose": "Instant result rendered after the visitor customizes calculator assumptions (privacy-safe metadata only; no portfolio or fee numbers).",
       "requiredProperties": [
         "submission_type",
         "experience_mode",
-        "marketing_variant",
-        "calculated_asset_tier",
-        "portfolio_value",
-        "annual_fee_percent",
-        "mutual_fund_expense_percent",
-        "annual_growth_percent",
-        "years"
+        "marketing_variant"
       ],
       "ownerFiles": [
         "src/components/CostAnalysisCalculator.tsx"

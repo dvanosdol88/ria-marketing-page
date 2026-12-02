@@ -160,15 +160,9 @@ The live dashboard was created on 2026-06-04 with the following saved insights. 
      - Optional: `utm_source = eddm`
    - Question answered: are mobile QR visitors confused or stuck?
 
-7. `Asset-tier mix`
-   - Live insight: `Calculator Result Asset-Tier Mix`
-   - Insight ID: `9074129`
-   - Short ID: `w93bGCXZ`
-   - URL: `https://us.posthog.com/project/452693/insights/w93bGCXZ`
-   - Type: trend or bar
-   - Event: `calculator_submitted`
-   - Breakdown: `calculated_asset_tier`
-   - Question answered: what kind of investor is using the calculator?
+7. `Asset-tier mix` *(retired 2026-12-02 per David's privacy order)*
+   - Historical insight: `Calculator Result Asset-Tier Mix` (`9074129` / `w93bGCXZ`)
+   - Note: `calculated_asset_tier`, `portfolio_value`, fee rates, years, growth rates, and projected dollar results are no longer sent on either site as of 2026-12-02 so visitor calculator inputs stay strictly in the browser.
 
 8. `Technical health next to behavior`
    - Live coverage: included in `Mobile Friction and Error Signals` via `$exception`; direct Sentry issue counts remain a separate reporting input unless Sentry is connected to the digest workflow.
