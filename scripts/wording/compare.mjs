@@ -30,7 +30,7 @@ export function compare(before, after, repository, pull) {
 // quotes his exact words, links the real chat and dates the order lets the
 // wording publish without a second approval. The lock cannot prove he said it;
 // the chat link and David's 5 PM daily change list are how a false receipt is caught.
-const CHAT_LINK=/(claude:\/\/claude\.ai\/epitaxy\/local_[0-9a-f-]{36}|codex:\/\/threads\/[0-9a-f-]{36}|https:\/\/[^\s)<>"'`]+)/;
+const CHAT_LINK=/(claude:\/\/claude\.ai\/epitaxy\/local_[0-9a-f-]{36}|codex:\/\/threads\/[0-9a-f-]{36}|antigravity:\/\/[0-9a-f-]{36}|https:\/\/[^\s)<>"'`]+)/;
 export function parseReceipt(body) {
   const text=String(body||'').replace(/\r/g,'');
   const line=label=>{for(const raw of text.split(/\n/)){const m=raw.replace(/\*\*/g,'').replace(/’/g,"'").match(/^\s*(?:[-*]\s+)?([^:]+):\s*(.+)$/);if(m&&m[1].trim().toLowerCase()===label.toLowerCase())return m[2].trim();}return '';};
