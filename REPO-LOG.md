@@ -1,3 +1,10 @@
+### 2026-12-02 — Wording check: accept real Antigravity chat IDs in David's order receipts
+
+**Agent:** Windows Gemini | **Surface:** CI wording check only (no website wording change) | **Source chat:** `antigravity://635f9f89-7f71-4126-8438-b44fb069c4db`
+- **David's order (2026-12-02 4:08 PM ET, answering `2026-12-02_1436_calculator-option-a-live-and-privacy-pr_v1.html`):** `"2. update it"` (to: *"Update the wording check to recognize Antigravity chat IDs too, then publish PR #426 automatically"*).
+- **Changed:** Added strict UUID pattern `antigravity://[0-9a-f-]{36}` to `CHAT_LINK` in `scripts/wording/compare.mjs` alongside `claude://`, `codex://`, and `https://`, plus matching unit tests in `tests/wording/compare.test.mjs`. No website wording or other check rules changed.
+- **Road to 50:** side work — unblocks David's approved `youarepayingtoomuch.com/privacy` update through the normal wording-approval check without bypassing branch protection.
+
 ### 2026-12-02 — Calculator privacy parity: stop logging calculator numbers on youarepayingtoomuch.com
 
 **Agent:** Windows Gemini | **Surface:** youarepayingtoomuch.com and onepercentblues.com (no visible wording change)

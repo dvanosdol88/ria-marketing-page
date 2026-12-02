@@ -44,9 +44,12 @@ test('a complete order receipt from David publishes changed words without contac
  const result=await authorize(diff,'',()=>{throw Error('must not call');},receipt);
  assert.equal(result.approved,true);assert.equal(result.via,'order');assert.match(result.reason,/Yes, build it/);
 });
-test('bold, bulleted and curly-quoted receipts are read; https chat links are accepted',()=>{
+test('bold, bulleted and curly-quoted receipts are read; https and antigravity chat links are accepted',()=>{
  const receipt=parseReceipt('- **David\u2019s order:** \u201cDrop the word Your\u201d\n- **Source chat:** [chat](https://claude.ai/chat/abc-123)\n- **Ordered:** 2026-11-10 2:04 PM ET');
  assert.deepEqual(receipt,{quote:'Drop the word Your',chat:'https://claude.ai/chat/abc-123',ordered:'2026-11-10 2:04 PM ET'});
+ const agy=parseReceipt('David\'s order: "1. take out"\nSource chat: antigravity://635f9f89-7f71-4126-8438-b44fb069c4db\nOrdered: 2026-12-02 4:08 PM ET');
+ assert.deepEqual(agy,{quote:'1. take out',chat:'antigravity://635f9f89-7f71-4126-8438-b44fb069c4db',ordered:'2026-12-02 4:08 PM ET'});
+ assert.equal(parseReceipt('David\'s order: "Yes"\nSource chat: antigravity://not-a-uuid\nOrdered: 2026-12-02'),null);
 });
 test('an incomplete or unquoted receipt never approves changed words',async()=>{
  const diff=compare(snapshot(['home text Old']),snapshot(['home text New']),repository,1);
