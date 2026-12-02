@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     "How Smarter Way Wealth, LLC collects, uses, and protects information from visitors to youarepayingtoomuch.com.",
 };
 
-const LAST_UPDATED = "2026-11-23";
+const LAST_UPDATED = "2026-12-02";
 
 export default function PrivacyPolicy() {
   return (
@@ -27,10 +27,11 @@ export default function PrivacyPolicy() {
         </h2>
         <p>
           The site offers a fee calculator. The assumptions you enter, such as
-          portfolio value, fees, growth rate, and time horizon, may appear in
-          the page address and in our site analytics. Results are hypothetical
-          and are not an account application. Please do not enter confidential
-          or personally identifying information into the calculator.
+          portfolio value, fees, growth rate, and time horizon, are calculated
+          in your browser and are not sent to our site analytics or session
+          recordings (they appear in a shareable link only if you choose to
+          share your results). Results are hypothetical and are not an account
+          application.
         </p>
         <p>
           If you vote in a poll, contact us, sign up to be notified, or use the

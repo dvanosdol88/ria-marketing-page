@@ -1,3 +1,10 @@
+### 2026-12-02 — Privacy Policy: align calculator paragraph with browser-only privacy behavior and remove inapplicable no-PII calculator sentence
+
+**Agent:** Windows Gemini | **Surface:** youarepayingtoomuch.com/privacy | **Source chat:** `antigravity://635f9f89-7f71-4126-8438-b44fb069c4db`
+- **David's publish orders (2026-12-02 2:21 PM ET & 4:08 PM ET):** `"2. Publish the updated calculator paragraph on youarepayingtoomuch.com/privacy exactly as shown above (and update Last updated to 2026-12-02), changing no other words."` (answering `2026-12-02_1415_calculator-privacy-strip-options_v3.html`) and `"1. take out"` (removing `"Please do not enter confidential or personally identifying information into the calculator."`, answering `2026-12-02_1436_calculator-option-a-live-and-privacy-pr_v1.html`).
+- **Changed:** Updated `LAST_UPDATED` to `2026-12-02` and updated the calculator paragraph under `Information we collect` in `src/app/(site)/privacy/page.tsx` to describe browser-only calculation (matching PR #425) and drop the inapplicable no-PII sentence from the numeric-only calculator paragraph while keeping the sensitive-information caution in the immediately following paragraph for free-text contact/Become a Client notes. No other words changed.
+- **Road to 50:** side work — keeps the sister-site privacy notice accurate alongside the live calculator privacy promise before the 6,000-mailer drop.
+
 ### 2026-12-02 — Wording check: accept real Antigravity chat IDs in David's order receipts
 
 **Agent:** Windows Gemini | **Surface:** CI wording check only (no website wording change) | **Source chat:** `antigravity://635f9f89-7f71-4126-8438-b44fb069c4db`
