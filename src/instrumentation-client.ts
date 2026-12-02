@@ -1,22 +1,17 @@
 import * as Sentry from "@sentry/nextjs";
+import { sanitizeSentryEvent } from "@/lib/calculatorPrivacy";
 
 Sentry.init({
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-
-  sendDefaultPii: true,
-
-  // 100% in dev, 10% in production
   tracesSampleRate: process.env.NODE_ENV === "development" ? 1.0 : 0.1,
-
-  // Session Replay: 10% of all sessions, 100% of sessions with errors
-  replaysSessionSampleRate: 0.1,
-  replaysOnErrorSampleRate: 1.0,
-
-  enableLogs: true,
-
-  integrations: [
-    Sentry.replayIntegration(),
-  ],
+  // Calculator assumptions appear in URLs and page text. Keep Sentry Replay off
+  // and scrub calculator query strings from every error/transaction event.
+  replaysSessionSampleRate: 0,
+  replaysOnErrorSampleRate: 0,
+  beforeSend: sanitizeSentryEvent,
+  beforeSendTransaction: sanitizeSentryEvent,
+  environment: process.env.NODE_ENV || "development",
+  enabled: process.env.NODE_ENV === "production",
 });
 
 // Hook into App Router navigation transitions (App Router only)

@@ -3,6 +3,7 @@
 import posthog from 'posthog-js'
 import { PostHogProvider as PHProvider } from 'posthog-js/react'
 import { isBluesHostname } from '@/lib/bluesHost'
+import { RECORDING_PRIVACY, scrubPostHogEvent } from '@/lib/calculatorPrivacy'
 import { syncQrVerification } from '@/lib/qrVerification'
 import { shouldExcludePublicTraffic } from '@/lib/selfTestTraffic'
 import { getPostHogCampaignProperties, initializeDocumentCampaign } from '@/lib/posthog'
@@ -35,13 +36,14 @@ if (typeof window !== "undefined") {
       advanced_disable_flags: analyticsContractTest,
       disable_external_dependency_loading: analyticsContractTest,
       opt_out_useragent_filter: analyticsContractTest,
+      mask_personal_data_properties: true,
       before_send: (event) => {
         if (!event) return event;
         const onBlues = isBluesHostname(window.location.hostname);
         const verification = (onBlues ? false : syncQrVerification()) || event.properties.qr_verification === true;
         event.properties.self_test = shouldExcludePublicTraffic(window.location.search) || verification;
         event.properties.qr_verification = verification;
-        return event;
+        return scrubPostHogEvent(event);
       },
       loaded: (ph) => {
         initializeDocumentCampaign();
@@ -55,22 +57,12 @@ if (typeof window !== "undefined") {
           site_path: window.location.pathname,
         });
       },
-      // 05-51: session recordings are on for this site (David, 2026-10-13). Every typed
-      // field is masked so recordings never show what a visitor enters.
+      // 05-51 + 2026-12-02: session recordings mask every typed field, replace every digit
+      // on the page with "*", and scrub calculator parameters from URLs and attributes.
       disable_session_recording: ownerBrowser,
       session_recording: {
-        maskAllInputs: true,
-        maskInputOptions: {
-          password: true,
-          email: true,
-          tel: true,
-        },
-        maskCapturedNetworkRequestFn: (request) => {
-          if (request.name) {
-            request.name = request.name.replace(/([?&](token|auth|email|phone|ssn)=)[^&]+/gi, '$1[REDACTED]');
-          }
-          return request;
-        },
+        ...RECORDING_PRIVACY,
+        recordCrossOriginIframes: false,
       },
     })
   }

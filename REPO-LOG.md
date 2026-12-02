@@ -1,3 +1,14 @@
+### 2026-12-02 — Calculator privacy parity: stop logging calculator numbers on youarepayingtoomuch.com
+
+**Agent:** Windows Gemini | **Surface:** youarepayingtoomuch.com and onepercentblues.com (no visible wording change)
+- **David's order (2026-12-02 11:20 AM ET, answering `2026-12-02_1025_calculator-first-screen-trust-and-video_v1.html`):** "3. Stop sending typed calculator numbers (portfolio value, fee rate, years, growth rate) to analytics on youarepayingtoomuch.com too, so both calculators match our strict privacy promise, and bring its privacy notice in line after showing me the exact wording."
+- **Changed:**
+  - Removed `calculated_asset_tier`, `portfolio_value`, `annual_fee_percent`, `mutual_fund_expense_percent`, `total_annual_fee_percent`, `annual_growth_percent`, `years`, `projected_savings`, `projected_total_asset_based_fees`, and `projected_total_flat_fees` from `calculator_started`, `calculator_submitted`, and `Share your result` events in `src/components/CostAnalysisCalculator.tsx`.
+  - Added `src/lib/calculatorPrivacy.ts` and wired it into `src/components/PostHogProvider.tsx` (`before_send`, `mask_personal_data_properties`, and full digit/attribute/URL masking in `session_recording`) plus `src/instrumentation-client.ts`, `sentry.server.config.ts`, and `sentry.edge.config.ts` (disabled Sentry Replay and `sendDefaultPii`, scrubbed calculator query parameters).
+  - Updated `docs/analytics-event-contract.json` and `docs/posthog-two-site-dashboard.md` to match the privacy-safe contract, and added `tests/calculator-privacy.test.mjs`.
+  - No visible wording changed (the `youarepayingtoomuch.com/privacy` text update waits for David's approval on the exact wording).
+- **Road to 50:** side work — closes the sister-site calculator telemetry gap before 6,000 mailers drop and before publishing the calculator privacy promise.
+
 ### 2026-11-26 — DAV-17 — Match the paired content and calculator rule documents
 
 - David's order: "Match them." (handoff to Windows Codex, 2026-11-26; no source-chat URL supplied). Road to 50: side work - prevents agents following stale instructions while preparing the sites.
