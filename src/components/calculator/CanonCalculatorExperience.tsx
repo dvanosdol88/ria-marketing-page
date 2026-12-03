@@ -26,7 +26,7 @@ import {
   getWindowAnnualizedReturnPercent,
   getWindowReturnPercents,
 } from "@/data/sp500Returns";
-import { formatCurrency } from "@/lib/format";
+import { formatCurrency, formatSavingsCurrency } from "@/lib/format";
 import { CalculationDetailsPanel } from "./CalculationDetailsPanel";
 import { ShareMyResults } from "./ShareMyResults";
 import { ThemedCalculatorExperience, type ThemedCalculatorSnapshot } from "./ThemedCalculatorExperience";
@@ -397,7 +397,7 @@ export function CanonCalculatorExperience({
             <section id="poll" aria-labelledby="canon-poll-heading" className="rounded-2xl border border-[#C9D8E4] bg-white p-5 sm:p-7">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#007A2F]">Quick poll</p>
               <h2 id="canon-poll-heading" className="mt-2 text-2xl font-bold tracking-tight text-[#062B43]">
-                What would you do with your {formatCurrency(Math.max(projection.savings, 0))}?
+                What would you do with your {formatSavingsCurrency(Math.max(projection.savings, 0))}?
               </h2>
               <div className="mt-5">
                 <Quiz
@@ -435,19 +435,19 @@ export function CanonCalculatorExperience({
               <div className="rounded-lg border border-[#BFE7D1] bg-[#E8F7EE] p-4">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#0A6E35]">Flat-fee ending value</p>
                 <p data-testid="flat-ending-value" className="mt-2 text-2xl font-bold tabular-nums text-[#0A6E35]">
-                  {formatCurrency(projection.finalValueWithoutFees)}
+                  {formatSavingsCurrency(projection.finalValueWithoutFees)}
                 </p>
               </div>
               <div className="rounded-lg border border-[#C9D8E4] bg-[#EAF1F8] p-4">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#064B84]">Traditional ending value</p>
                 <p data-testid="traditional-ending-value" className="mt-2 text-2xl font-bold tabular-nums text-[#062B43]">
-                  {formatCurrency(projection.finalValueWithFees)}
+                  {formatSavingsCurrency(projection.finalValueWithFees)}
                 </p>
               </div>
               <div className="rounded-lg bg-[#007A2F] p-4">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#BFF9D8]">Potential difference</p>
                 <p data-testid="potential-savings" className="mt-2 text-2xl font-bold tabular-nums text-white">
-                  {formatCurrency(projection.savings)}
+                  {formatSavingsCurrency(projection.savings)}
                 </p>
               </div>
             </div>

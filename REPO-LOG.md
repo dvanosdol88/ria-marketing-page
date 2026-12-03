@@ -1,3 +1,11 @@
+### 2026-12-03 — Advanced Calculator rounding parity on youarepayingtoomuch.com/calculator
+
+**Agent:** Windows Gemini | **Surface:** youarepayingtoomuch.com/calculator (market & steady return views; homepage `/` and One Percent Blues untouched) | **Branch:** `gemini/calculator-rounding-parity` | **Source chat:** `antigravity://dadaedb4-5f0b-4aac-9cf2-d64dacec6a1e`
+- **David's order (2026-12-03 11:51 AM ET):** `"Route all four displays through ONE shared currency formatting helper so every number matches exactly (just like the Steady Returns view on smarterwaywealth.com/calculator already does)."`
+- **Changed:** Added shared `formatSavingsCurrency` (`Math.round` whole-dollar formatter) in `src/lib/format.ts` and routed all `/calculator` savings and ending-value displays through it — `CalculatorStickyHeader.tsx` (sticky "POTENTIAL SAVINGS" header), `MarketTimeMachine.tsx` (chart legend + summary sentence), `CalculationDetailsPanel.tsx` ("VIEW CALCULATION DETAILS"), `CanonCalculatorExperience.tsx` ("QUICK POLL" + Share & Results cards), `FeeAnswer.tsx`, and `full-calculator/HomeCalculatorExperience.tsx` (Steady Returns chart + results). Left `formatCurrencyFloored` and the five hash-locked canon files untouched so homepage `/` and One Percent Blues remain unchanged. Added `tests/calculator-rounding-parity.test.mjs`.
+- **Verified locally:** `tests/calculator-rounding-parity.test.mjs` (2/2), `npm run test:calculator-canon-manifest` (3/3), `npm run test:blues-source-locks` (13/13), `npx eslint`, `npx tsc --noEmit`, `npm run build` (20/20 static pages), and headless Chromium verification on desktop (1440px) and mobile (390px) at `/calculator?return=market` confirming all displays match `$1,354,975` (`$7,954,359` flat vs `$6,599,384` traditional) with zero `$1,000`-truncated figures, 0 overflow, and 0 errors.
+- **Road to 50:** side work — closes the sister-site calculator rounding mismatch so every figure on `youarepayingtoomuch.com/calculator` agrees to the exact dollar.
+
 ### 2026-12-03 — Remove three leftover AI answers that no page displays
 
 **Agent:** Linux Claude | **Surface:** youarepayingtoomuch.com stored FAQ data only (no visible change) | **Source chat:** `claude://claude.ai/epitaxy/local_f17f6000-d5e3-4bb7-94a1-25ad19d2325d`

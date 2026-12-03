@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { DEFAULT_STATE } from "@/lib/full-calculator/calculatorState";
 import { buildFeeProjection } from "@/lib/feeProjection";
-import { formatCurrency } from "@/lib/format";
+import { formatCurrency, formatSavingsCurrency } from "@/lib/format";
 
 /**
  * The step calculator's answer (idea B4, David 2026-11-11; reworked the same
@@ -81,7 +81,7 @@ export function FeeAnswer({ run, share = null }: { run: FeeAnswerRun; share?: Re
   const last = series[series.length - 1];
   const flatEnding = Math.round(last.withoutFees);
   const feeEnding = Math.round(last.withFees);
-  const difference = flatEnding - feeEnding;
+  const difference = Math.round(projection.savings);
   const flatMonthly = formatCurrency(DEFAULT_STATE.annualFlatFee / 12);
   const flatYearly = formatCurrency(DEFAULT_STATE.annualFlatFee);
   const feeText = `${percentText(run.fee)}%`;
@@ -192,14 +192,14 @@ export function FeeAnswer({ run, share = null }: { run: FeeAnswerRun; share?: Re
           Estimated advisory-fee difference in ending value
         </h3>
         <p className="mt-1 flex flex-wrap items-baseline gap-x-2" data-step-answer-amount>
-          <span className="sr-only">{formatCurrency(difference)}</span>
+          <span className="sr-only">{formatSavingsCurrency(difference)}</span>
           <span
             aria-hidden="true"
             className="text-[2.6rem] font-extrabold leading-none tracking-[-0.02em] tabular-nums sm:text-[3.4rem]"
             style={{ color: RED }}
             data-step-answer-count
           >
-            {formatCurrency(Math.round(counted))}
+            {formatSavingsCurrency(counted)}
           </span>
         </p>
         <p className="mt-2 text-sm leading-snug sm:text-base" style={{ color: MUTED }}>
@@ -243,8 +243,8 @@ export function FeeAnswer({ run, share = null }: { run: FeeAnswerRun; share?: Re
             style={{ color: RED }}
             data-step-answer-difference
           >
-            <span className="sr-only">{formatCurrency(difference)}</span>
-            <span aria-hidden="true">{formatCurrency(Math.round(counted))}</span>
+            <span className="sr-only">{formatSavingsCurrency(difference)}</span>
+            <span aria-hidden="true">{formatSavingsCurrency(counted)}</span>
           </p>
         </div>
       </div>
