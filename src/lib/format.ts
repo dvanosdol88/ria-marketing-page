@@ -16,6 +16,16 @@ export function fmtPct(x: number) {
 // Backward-compatible aliases for existing imports elsewhere in repo.
 export const formatCurrency = fmtMoney;
 
+/**
+ * Shared rounding/formatting helper for every calculator savings and
+ * ending-value display on /calculator (sticky header, chart legend/summary,
+ * calculation details, quick poll, and steady view) so every surface shows
+ * the exact same whole-dollar figure.
+ */
+export function formatSavingsCurrency(value: number): string {
+  return fmtMoney(Math.round(value || 0));
+}
+
 export function formatCompactCurrency(value: number): string {
   const amount = value || 0;
   const absAmount = Math.abs(amount);

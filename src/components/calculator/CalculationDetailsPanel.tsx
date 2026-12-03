@@ -8,7 +8,7 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { formatCurrency } from "@/lib/format";
+import { formatCurrency, formatSavingsCurrency } from "@/lib/format";
 import { siteCalculatorConfig } from "@/lib/siteCalculatorConfig";
 import { fullCalculatorSite } from "@/config/full-calculator/fullCalculatorSite";
 import type { GapDecomposition } from "@/lib/gapDecomposition";
@@ -49,7 +49,7 @@ export function CalculationDetailsPanel({
         <div className="min-w-0">
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#007A2F]">View calculation details</p>
           <h2 id="calculation-details-heading" className="mt-2 text-2xl font-bold tracking-tight text-[#062B43]">
-            {formatCurrency(savings)} projected gap
+            {formatSavingsCurrency(savings)} projected gap
           </h2>
         </div>
         <ChevronDown

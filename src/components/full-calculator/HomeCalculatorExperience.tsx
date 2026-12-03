@@ -10,7 +10,7 @@
 // See CALCULATOR-CANON.md.
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { formatCurrency, formatCurrencyFloored } from "@/lib/format";
+import { formatCurrency, formatSavingsCurrency } from "@/lib/format";
 import type { ProjectionYear } from "@/lib/feeProjection";
 import { RollingCurrencyOdometer } from "@/components/Odometer";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -480,7 +480,7 @@ function FinalHomeLineChart({
                 gap. The chart already has its own accessible description via
                 the wedge's aria-label/aria-pressed toggle below, so nothing is
                 lost by dropping the decorative mark here. */}
-            {formatCurrencyFloored(animatedSavings)} lost to fees
+            {formatSavingsCurrency(animatedSavings)} lost to fees
           </text>
           <text
             x={feeGapLabelX + feeGapLabelWidth / 2}
@@ -621,7 +621,7 @@ function FinalHomeLineChart({
                     fontSize="14"
                     fontWeight="700"
                   >
-                    {formatCurrencyFloored(pointMarker.value)}
+                    {formatSavingsCurrency(pointMarker.value)}
                   </text>
                 </g>
               ) : null}
@@ -687,10 +687,10 @@ function SimpleMathResults({
      there is room for the animation to read as motion rather than jitter. */
   const amount = (value: number) => (
     <>
-      <span className="sm:hidden">{formatCurrencyFloored(value)}</span>
+      <span className="sm:hidden">{formatSavingsCurrency(value)}</span>
       <RollingCurrencyOdometer
         value={value}
-        formatter={formatCurrencyFloored}
+        formatter={formatSavingsCurrency}
         duration={650}
         debounceMs={180}
         className="hidden sm:inline"

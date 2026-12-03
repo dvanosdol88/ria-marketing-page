@@ -37,7 +37,7 @@ import {
 import {
   formatCompactCurrency,
   formatCurrency,
-  formatCurrencyFloored,
+  formatSavingsCurrency,
 } from "@/lib/format";
 import type { MarginalFeeTier } from "@/lib/feeProjection";
 import { CALCULATOR_MAX_PORTFOLIO, CALCULATOR_MAX_SINGLE_RATE } from "@/lib/full-calculator/calculatorState";
@@ -1309,7 +1309,7 @@ export function MarketTimeMachine({
                           Flat Monthly Fee ({formatCurrency(state.annualFlatFee / 12)}/mo)
                         </span>
                         <span className="text-[17px] font-semibold leading-none tabular-nums text-[var(--calc-accent)] sm:text-[22px]">
-                          {formatCurrencyFloored(liveFlat)}
+                          {formatSavingsCurrency(liveFlat)}
                         </span>
                       </div>
                       <div className="flex flex-col gap-y-0.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4">
@@ -1323,7 +1323,7 @@ export function MarketTimeMachine({
                               : `Asset-Based Fee (${state.annualFeePercent.toFixed(2)}%)`}
                         </span>
                         <span className="text-[17px] font-semibold leading-none tabular-nums text-[var(--calc-text-strong)] sm:text-[22px]">
-                          {formatCurrencyFloored(liveAum)}
+                          {formatSavingsCurrency(liveAum)}
                         </span>
                       </div>
                       <div className="mt-0.5 flex flex-col gap-y-0.5 border-t border-[var(--calc-line-10)] pt-1.5 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-x-4">
@@ -1336,7 +1336,7 @@ export function MarketTimeMachine({
                           </span>
                         </span>
                         <span className="text-[17px] font-semibold leading-none tabular-nums text-[var(--calc-loss-text)] sm:text-[22px]">
-                          {formatCurrencyFloored(liveGap)}
+                          {formatSavingsCurrency(liveGap)}
                         </span>
                       </div>
                     </div>
@@ -1406,10 +1406,10 @@ export function MarketTimeMachine({
                       {marketMode
                         ? `Same portfolio, same ${windowFirstYear}–${windowEndYear} returns, two fee structures: the difference after ${state.years} ${
                             state.years === 1 ? "year" : "years"
-                          } is ${formatCurrencyFloored(projection.savings)}, or ${calc.percentLost.toFixed(1)}% of the flat-fee ending value.`
+                          } is ${formatSavingsCurrency(projection.savings)}, or ${calc.percentLost.toFixed(1)}% of the flat-fee ending value.`
                         : `Same portfolio, same assumed ${state.annualGrowthPercent.toFixed(2)}% return, two fee structures: the difference after ${state.years} ${
                             state.years === 1 ? "year" : "years"
-                          } is ${formatCurrencyFloored(projection.savings)}, or ${calc.percentLost.toFixed(1)}% of the flat-fee ending value.`}
+                          } is ${formatSavingsCurrency(projection.savings)}, or ${calc.percentLost.toFixed(1)}% of the flat-fee ending value.`}
                     </p>
                   </motion.div>
                 </div>

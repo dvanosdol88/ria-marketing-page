@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
-import { formatCurrency, formatCurrencyFloored } from "@/lib/format";
+import { formatCurrency, formatSavingsCurrency } from "@/lib/format";
 
 const DISMISSAL_STORAGE_KEY = "sww_calculator_sticky_header_dismissed_v1";
 
@@ -69,7 +69,7 @@ export function CalculatorStickyHeader({
             Potential savings
           </p>
           <p className="mt-0.5 text-xl font-bold leading-none tabular-nums text-[#007A2F] sm:text-2xl">
-            {formatCurrencyFloored(savings)}
+            {formatSavingsCurrency(savings)}
           </p>
         </div>
         <div className="absolute right-3 hidden min-w-0 flex-wrap items-center justify-end gap-1.5 text-[11px] text-[#41556C] sm:right-6 lg:flex lg:gap-2 lg:text-xs">
