@@ -110,22 +110,4 @@ export const faqItems: FaqItem[] = [
     answer:
       "The firm's Form ADV Part 2A brochure — the regulatory document describing services, fees, and conflicts in plain English — is available for download at smarterwaywealth.com/disclosures, along with the firm's other disclosures and privacy policy.\n\nYou can independently verify Smarter Way Wealth's registration (CRD #342140) on the SEC's Investment Adviser Public Disclosure site at adviserinfo.sec.gov.",
   },
-  {
-    id: "do-you-use-ai",
-    question: "Do you use AI?",
-    answer:
-      "Yes — extensively, on the operational side of the practice. AI tools handle administrative overhead, research synthesis, document drafting, compliance reporting, and portfolio-review preparation. This operational leverage is what makes the $100/month flat-fee model economically viable for a credentialed solo fiduciary.\n\nAI does not make investment decisions or replace fiduciary judgment. Every recommendation that reaches a client is reviewed and approved by David personally.\n\nSee \"How?\" for specifics.",
-  },
-  {
-    id: "how-do-you-use-ai",
-    question: "How?",
-    answer:
-      "On the operational side: AI tools draft meeting notes, summarize new research and regulatory updates, prepare quarterly review materials, and handle routine compliance reporting. This is the work that absorbs most of a traditional advisor's day, and it is the work that scales well with AI.\n\nOn the client-work side: AI surfaces relevant tax, planning, and portfolio considerations across each client's specific situation — for example, flagging Roth-conversion opportunities, identifying tax-loss-harvesting candidates, or modeling withdrawal-sequencing scenarios. But AI never makes a recommendation directly to a client. Every recommendation comes from David personally, after he has reviewed the AI's analysis and applied his own judgment.\n\nClient data is handled in accordance with the firm's privacy policy (available at smarterwaywealth.com/privacy) and regulatory requirements.",
-  },
-  {
-    id: "are-you-a-roboadvisor",
-    question: "Are you a roboadvisor?",
-    answer:
-      "No. A roboadvisor is a fully automated asset allocator with minimal or no human contact — you fill out a questionnaire, the algorithm assigns a model portfolio, and you rarely if ever speak with a credentialed advisor.\n\nSmarter Way Wealth is the opposite: a credentialed human fiduciary (CFA, CFP®) using modern technology — including AI — to operate efficiently enough to charge a flat $100/month. You get a human advisor; the technology just makes that human a lot more leveraged.",
-  },
 ];

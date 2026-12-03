@@ -1,3 +1,13 @@
+### 2026-12-03 — Remove three leftover AI answers that no page displays
+
+**Agent:** Linux Claude | **Surface:** youarepayingtoomuch.com stored FAQ data only (no visible change) | **Source chat:** `claude://claude.ai/epitaxy/local_f17f6000-d5e3-4bb7-94a1-25ad19d2325d`
+- **David's order (2026-12-03 11:02 AM ET, answering `2026-12-03_1040_morning-brief-13-answers-checked_v1.html`):** "9. AI wording (calculator site): remove the three leftover AI answers that no page displays. For the visible $100/month answer, show me the two sites' wording side by side before anything changes."
+- **Changed:** removed the `do-you-use-ai` ("Do you use AI?"), `how-do-you-use-ai` ("How?") and `are-you-a-roboadvisor` ("Are you a roboadvisor?") entries from `src/data/faq.ts`. Nothing else in the file changed; the visible "$100/month" answer is untouched.
+- **Checked first:** the only reader of this data is `HomeFaqSection.tsx`, which shows two stored answers by id (`afford-100-per-month`, `do-i-have-to-move-my-assets`). No page, sitemap, llms.txt, structured data or test referred to the three removed entries. Lint, build, `test:home-wwwh` (31/31), `test:blues-source-locks` and `test:wrap-up-check-hook` pass.
+- **Noticed, not touched:** `tests/02-33-visible-copy.test.mjs` (not part of CI) already fails 2 of 4 on `main` for unrelated reasons (it expects older wording); same result before and after this change.
+- **Road to 50:** side work — removes unpublished AI wording so no agent can mistake it for approved copy.
+- **Deployed:** not deployed — pull request open, waiting for a reviewer; not merged.
+
 ### 2026-12-02 — Privacy Policy: align calculator paragraph with browser-only privacy behavior and remove inapplicable no-PII calculator sentence
 
 **Agent:** Windows Gemini | **Surface:** youarepayingtoomuch.com/privacy | **Source chat:** `antigravity://635f9f89-7f71-4126-8438-b44fb069c4db`
