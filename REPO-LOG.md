@@ -1,3 +1,11 @@
+### 2026-12-08 — Calculator site's "$100/month" answer now uses the firm site's words exactly
+
+**Agent:** Linux Claude | **Surface:** youarepayingtoomuch.com FAQ section (home page and One Percent Blues share it) | **Source chat:** `claude://claude.ai/epitaxy/local_768f5fb3-b90a-4ba5-9b5f-c55aca6fb3d4`
+- **David's order (2026-12-08 2:03 PM ET, RIA Builder Decisions screen, answering "Calculator site's $100/month answer: use the firm site's words exactly?"):** `"A: calculator site uses the firm site's wording exactly, nothing else changes"`. Earlier (2026-12-03 10:06 AM ET): "Change it to match the firm's site."
+- **Checked first (2026-12-08 ~4:58 PM ET):** firm site live FAQ still reads the wording on its `main` (`src/data/faq.ts`, `afford-100-per-month`); no merged work since Dec 3 touched either answer.
+- **Changed:** `src/data/faq.ts` `afford-100-per-month` answer replaced, character for character, with the firm site's answer string. Nothing else changed (question, footnote handling, layout untouched). Compliance register SWW-116.
+- **Noticed, not touched:** `tests/02-33-visible-copy.test.mjs` (not in CI) still expects older wording; it already failed on `main`.
+
 ### 2026-12-03 — Advanced Calculator rounding parity on youarepayingtoomuch.com/calculator
 
 **Agent:** Windows Gemini | **Surface:** youarepayingtoomuch.com/calculator (market & steady return views; homepage `/` and One Percent Blues untouched) | **Branch:** `gemini/calculator-rounding-parity` | **Source chat:** `antigravity://dadaedb4-5f0b-4aac-9cf2-d64dacec6a1e`
